@@ -1,11 +1,12 @@
 import {useState } from "react"
+import TaskUl from "./components/TaskUl"
 
 function App() {
   const [title, setTitle] = useState("")
   const [time, setTime] = useState("")
   const [tasks, setTasks] = useState([])
   const [totalTime, setTotalTime] = useState(0)
-
+ 
   const addTask = () => {
     setTasks([...tasks, `${title} - ${time} мин`])
     setTotalTime(totalTime + Number(time))
@@ -36,13 +37,7 @@ function App() {
           <button onClick={addTask}>Добавить</button>
         </div>
 
-        <ul>
-          {tasks.map((item) => (
-            <li>
-              {item}
-            </li>
-          ))}
-        </ul>
+        <TaskUl tasks={tasks}/>
 
       </div>
     </>
