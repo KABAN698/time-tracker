@@ -1,7 +1,15 @@
 import Input from "./Input"
 import Button from "./Button"
 
-const TaskInput = (props) => {
+type TaskInputProps = {
+  title: string
+  setTitle: (value: string) => void
+  time: string
+  setTime: (value: string) => void
+  addTask: () => void
+}
+
+const TaskInput = (props: TaskInputProps) => {
   const { title, setTitle, time, setTime, addTask } = props
 
   return (

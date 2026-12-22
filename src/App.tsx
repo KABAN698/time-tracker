@@ -5,7 +5,7 @@ import TaskInput from "./components/TaskInput"
 function App() {
   const [title, setTitle] = useState("")
   const [time, setTime] = useState("")
-  const [tasks, setTasks] = useState([])
+  const [tasks, setTasks] = useState<string[]>([])
   const [totalTime, setTotalTime] = useState(0)
  
   const addTask = () => {

@@ -1,4 +1,13 @@
-const Input = (props) => {
+import type { ChangeEvent } from "react"
+
+type InputProps = {
+  type: string
+  placeholder: string
+  value: string
+  onChange: (e: ChangeEvent<HTMLInputElement>) => void
+}
+
+const Input = (props: InputProps) => {
   const { type, placeholder, value, onChange } = props
 
   return  (
