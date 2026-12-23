@@ -1,16 +1,21 @@
+import { useState } from "react"
 import Input from "./Input"
 import Button from "./Button"
 
 type TaskInputProps = {
-  title: string
-  setTitle: (value: string) => void
-  time: string
-  setTime: (value: string) => void
-  addTask: () => void
+  addTask: (title: string, time: string) => void
 }
 
-const TaskInput = (props: TaskInputProps) => {
-  const { title, setTitle, time, setTime, addTask } = props
+const TaskInput = ({addTask} : TaskInputProps) => {
+  const [title, setTitle] = useState("")
+  const [time, setTime] = useState("")
+  
+  const handleAdd = () => {
+    if (!title.trim() || !time) return
+    addTask(title, time) 
+    setTitle("")
+    setTime("")
+  }
 
   return (
     <div>
@@ -28,7 +33,7 @@ const TaskInput = (props: TaskInputProps) => {
         onChange={(e) => setTime(e.target.value)}
       />
 
-      <Button onClick={addTask}>Добавить</Button>  
+      <Button onClick={handleAdd}>Добавить</Button>
     </div>
   )
 }
