@@ -1,20 +1,14 @@
-import type { ReactNode } from "react"
-
 type ButtonProps = {
-  children: ReactNode
-  onClick?: () => void
-  type?: "button" | "submit" | "reset"
+  className?: string
+  onClick: () => void
+  children: React.ReactNode
 }
 
-const Button = (props: ButtonProps) => {
-  const { children, onClick, type = "button" } = props
-
+const Button = ({ className, onClick, children }: ButtonProps) => {
   return (
-    <>
-      <button type={type} onClick={onClick}>
-        {children}
-      </button>
-    </>
+    <button className={className} onClick={onClick}>
+      {children}
+    </button>
   )
 }
 

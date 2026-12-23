@@ -1,17 +1,15 @@
-import type { ChangeEvent } from "react"
-
 type InputProps = {
+  className?: string
   type: string
-  placeholder: string
+  placeholder?: string
   value: string
-  onChange: (e: ChangeEvent<HTMLInputElement>) => void
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
 }
 
-const Input = (props: InputProps) => {
-  const { type, placeholder, value, onChange } = props
-
-  return  (
+const Input = ({ className, type, placeholder, value, onChange }: InputProps) => {
+  return (
     <input
+      className={className}
       type={type}
       placeholder={placeholder}
       value={value}

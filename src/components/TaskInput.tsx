@@ -6,20 +6,21 @@ type TaskInputProps = {
   addTask: (title: string, time: string) => void
 }
 
-const TaskInput = ({addTask} : TaskInputProps) => {
+const TaskInput = ({ addTask }: TaskInputProps) => {
   const [title, setTitle] = useState("")
   const [time, setTime] = useState("")
-  
+
   const handleAdd = () => {
     if (!title.trim() || !time) return
-    addTask(title, time) 
+    addTask(title, time)
     setTitle("")
     setTime("")
   }
 
   return (
-    <div>
+    <div className="form">
       <Input
+        className="input input-title"
         type="text"
         placeholder="Задача"
         value={title}
@@ -27,13 +28,16 @@ const TaskInput = ({addTask} : TaskInputProps) => {
       />
 
       <Input
+        className="input input-time"
         type="number"
         placeholder="Минуты"
         value={time}
         onChange={(e) => setTime(e.target.value)}
       />
 
-      <Button onClick={handleAdd}>Добавить</Button>
+      <Button className="btn" onClick={handleAdd}>
+        Добавить
+      </Button>
     </div>
   )
 }

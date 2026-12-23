@@ -1,4 +1,5 @@
 import { useState } from "react"
+import "./App.css"
 import TaskUl from "./components/TaskUl"
 import TaskInput from "./components/TaskInput"
 
@@ -12,13 +13,11 @@ function App() {
   }
 
   return (
-    <div>
-      <h1>Трекер времени</h1>
-      <h2>Всего: {totalTime} мин</h2>
+    <div className="app">
+      <h1 className="title">Трекер времени</h1>
+      <h2 className="total">Всего: {totalTime} мин</h2>
 
-      <TaskInput
-        addTask={addTask}
-      />
+      <TaskInput addTask={addTask} />
       <TaskUl tasks={tasks} />
     </div>
   )

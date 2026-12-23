@@ -2,12 +2,11 @@ type TaskUlProps = {
   tasks: string[]
 }
 
-const TaskUl = ({tasks}: TaskUlProps) => {
-
+const TaskUl = ({ tasks }: TaskUlProps) => {
   return (
-    <ul>
+    <ul className="task-list">
       {tasks.map((item, index) => (
-        <li key={index}>
+        <li className="task-item" key={index}>
           {item}
         </li>
       ))}
