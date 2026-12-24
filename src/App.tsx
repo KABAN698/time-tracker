@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { useEffect } from "react"
 import "./App.css"
 import TaskUl from "./components/TaskUl"
 import TaskInput from "./components/TaskInput"
@@ -10,8 +11,20 @@ export type Task = {
 }
 
 function App() {
-  const [tasks, setTasks] = useState<Task[]>([])
+  const [tasks, setTasks] = useState<Task[]>(() => {
+    const saved = localStorage.getItem("tasks")
+
+    if (saved) {
+      return JSON.parse(saved)
+    } 
+
+    return []
+  })
   const [totalTime, setTotalTime] = useState(0)
+
+  useEffect(() => {
+    localStorage.setItem("tasks", JSON.stringify(tasks))
+  }, [tasks])
 
   const deleteTask = (id: number) => {
     const taskToDelete = tasks.find((task) => task.id === id)
