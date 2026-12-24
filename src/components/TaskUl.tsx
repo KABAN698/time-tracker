@@ -11,7 +11,9 @@ const TaskUl = ({ tasks, deleteTask }: TaskUlProps) => {
       {tasks.map((task) => (
         <li className="task-item" key={task.id}>
           {task.title} - {task.time} мин
-          <button onClick={() => deleteTask(task.id)}>Удалить</button>
+          <button className="btn-delete" onClick={() => deleteTask(task.id)}>
+            Удалить
+          </button>
         </li>
       ))}
     </ul>
