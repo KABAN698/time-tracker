@@ -1,13 +1,15 @@
+import type { Task } from "../App"
+
 type TaskUlProps = {
-  tasks: string[]
+  tasks: Task[]
 }
 
 const TaskUl = ({ tasks }: TaskUlProps) => {
   return (
     <ul className="task-list">
-      {tasks.map((item, index) => (
-        <li className="task-item" key={index}>
-          {item}
+      {tasks.map((task) => (
+        <li className="task-item" key={task.id}>
+          {task.title} - {task.time} мин
         </li>
       ))}
     </ul>

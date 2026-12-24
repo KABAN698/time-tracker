@@ -3,13 +3,25 @@ import "./App.css"
 import TaskUl from "./components/TaskUl"
 import TaskInput from "./components/TaskInput"
 
+export type Task = {
+  id: number
+  title: string
+  time: number
+}
+
 function App() {
-  const [tasks, setTasks] = useState<string[]>([])
+  const [tasks, setTasks] = useState<Task[]>([])
   const [totalTime, setTotalTime] = useState(0)
 
   const addTask = (title: string, time: string) => {
-    setTasks([...tasks, `${title} - ${time} мин`])
-    setTotalTime(totalTime + Number(time))
+  const tasksWithId: Task = {
+      id: Date.now(),
+      title: title,
+      time: Number(time)
+    }
+
+    setTasks([...tasks, tasksWithId])
+    setTotalTime(totalTime + Number(time)) 
   }
 
   return (
