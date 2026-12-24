@@ -13,6 +13,14 @@ function App() {
   const [tasks, setTasks] = useState<Task[]>([])
   const [totalTime, setTotalTime] = useState(0)
 
+  const deleteTask = (id: number) => {
+    const taskToDelete = tasks.find((task) => task.id === id)
+    setTasks(tasks.filter((task) => task.id !== id))
+    if (taskToDelete) {
+      setTotalTime(totalTime - taskToDelete.time)
+    }
+  }
+
   const addTask = (title: string, time: string) => {
   const tasksWithId: Task = {
       id: Date.now(),
@@ -30,7 +38,7 @@ function App() {
       <h2 className="total">Всего: {totalTime} мин</h2>
 
       <TaskInput addTask={addTask} />
-      <TaskUl tasks={tasks} />
+      <TaskUl tasks={tasks} deleteTask={deleteTask}/>
     </div>
   )
 }
