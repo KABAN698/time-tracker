@@ -17,7 +17,6 @@ function App() {
     if (saved) {
       return JSON.parse(saved)
     } 
-
     return []
   })
   const [totalTime, setTotalTime] = useState(0)
